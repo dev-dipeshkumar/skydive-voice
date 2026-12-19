@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skydive Voice — One-Time Microphone Setup</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, #131b2e 0%, #070b14 70%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 390px; padding: 28px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      text-align: center; box-shadow: 0 24px 50px rgba(0,0,0,0.55);
+    }
+    .icon { width: 44px; height: 44px; margin: 0 auto 12px; display: block; border-radius: 10px; }
+    h1 { font-size: 18px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p { font-size: 13px; color: #94a3b8; line-height: 1.55; margin: 0 0 20px; }
+    button {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #042f2e; border: none; border-radius: 10px;
+      padding: 11px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; width: 100%;
+    }
+    #status { margin-top: 12px; font-size: 12px; color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="icons/icon128.png" alt="Skydive Voice" class="icon" />
+    <h1>One-Time Microphone Access</h1>
+    <p>Allow Chrome to recognize speech across tabs while Live Voice is on. Chrome may send audio to its speech service. Pause the microphone from the extension popup or the dot on a page.</p>
+    <button id="grantBtn">Allow Microphone Once</button>
+    <div id="status"></div>
+  </div>
+  <script src="mic_setup.js"></script>
+</body>
+</html>

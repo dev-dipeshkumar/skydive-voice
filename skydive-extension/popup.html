@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skydive Voice</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" class="logo-icon" alt="Skydive Voice" />
+        <div>
+          <h1>Skydive Voice</h1>
+          <span class="subtitle">Browser assistant · 7.4.0</span>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge badge-idle">Missing Key</span>
+    </header>
+
+    <section class="live-card" id="liveCard" aria-label="Live session">
+      <div class="session-row">
+        <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="session-copy">
+          <strong id="micStatus" role="status">Checking microphone…</strong>
+          <p id="sessionDetail">Say “stop” to cancel without muting.</p>
+        </div>
+        <button id="reconnectMic" class="small-action" title="Reconnect microphone without cancelling the task" aria-label="Reconnect microphone" hidden>↻ Mic</button>
+        <button id="stopTaskBtn" class="small-action" hidden>Stop task</button>
+        <button id="resumeBtn" class="small-action" hidden>Resume</button>
+        <button id="setupMic" class="small-action" hidden>Allow mic</button>
+      </div>
+      <div id="restrictedNotice" class="page-notice" hidden>
+        <span>Chrome blocks the floating controls here. Open a new tab or enter a navigation command below.</span>
+        <button id="recoverTab" class="small-action" type="button">New tab</button>
+      </div>
+      <form id="commandForm" class="command-form">
+        <input id="typedCommand" aria-label="Type a browser command" type="text" maxlength="500" placeholder="Type a command…" autocomplete="off" />
+        <button type="submit" class="small-action">Run</button>
+      </form>
+      <p id="stopHint" class="privacy stop-hint">Say “stop” or use Stop task. Change the keyboard shortcut in Chrome’s extension settings.</p>
+    </section>
+
+    <section id="teaching" class="teaching" hidden>
+      <label for="guide">Teach this task</label>
+      <div id="teachScope"></div>
+      <textarea id="guide" maxlength="400" rows="3" placeholder="Example: Open Reports, then choose Monthly. Or say “teach task” followed by instructions."></textarea>
+      <p class="privacy">Saves this command and your hint locally for this site. Matching requests share the hint with the model. Never include private details.</p>
+      <button id="saveLesson" type="button" class="btn btn-primary">Save lesson &amp; retry</button>
+    </section>
+    <details id="lessonBook" hidden>
+      <summary id="lessonHeading">Saved lessons</summary>
+      <div id="lessonList"></div>
+    </details>
+
+    <!-- Main Form -->
+    <main class="content">
+      <!-- Card 1: Language & Provider (2-column smart grid) -->
+      <section class="card grid-2">
+        <div class="field">
+          <label for="voiceLangSelect">Voice Language</label>
+          <select id="voiceLangSelect">
+            <option value="en-IN" data-name="English / Hinglish">English + Hinglish (IN)</option>
+            <option value="hi-IN" data-name="Hindi">Hindi — हिन्दी</option>
+            <option value="en-US" data-name="English (US)">English (US)</option>
+            <option value="en-GB" data-name="English (UK)">English (UK)</option>
+            <option value="es-ES" data-name="Spanish">Spanish — Español</option>
+            <option value="fr-FR" data-name="French">French — Français</option>
+            <option value="de-DE" data-name="German">German — Deutsch</option>
+            <option value="pt-BR" data-name="Portuguese">Portuguese — Português</option>
+            <option value="ar-SA" data-name="Arabic">Arabic — العربية</option>
+            <option value="ja-JP" data-name="Japanese">Japanese — 日本語</option>
+            <option value="ko-KR" data-name="Korean">Korean — 한국어</option>
+            <option value="zh-CN" data-name="Chinese">Chinese — 中文</option>
+            <option value="ru-RU" data-name="Russian">Russian — Русский</option>
+            <option value="id-ID" data-name="Indonesian">Indonesian — Bahasa</option>
+            <option value="tr-TR" data-name="Turkish">Turkish — Türkçe</option>
+            <option value="it-IT" data-name="Italian">Italian — Italiano</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="providerSelect">AI Provider</label>
+          <select id="providerSelect">
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="arena">Arena.ai</option>
+            <option value="gemini" selected>Google Gemini</option>
+            <option value="groq">Groq (Ultra-Fast)</option>
+            <option value="nvidia">NVIDIA NIM</option>
+            <option value="ollama">Ollama (Local Free)</option>
+            <option value="openai">OpenAI Direct</option>
+            <option value="openrouter">OpenRouter</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Card 2: API Key & Model Selection -->
+      <section class="card">
+        <div class="field" id="apiKeyField">
+          <div class="label-row">
+            <label for="apiKeyInput">API Key</label>
+            <span id="discoveryStatus" class="micro-status"></span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="apiKeyInput" placeholder="AIza... / gsk_... / nvapi-..." autocomplete="off" />
+            <button type="button" id="toggleKeyBtn" class="icon-btn" title="Show/Hide Key" aria-label="Toggle API key visibility">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field hidden" id="ollamaField">
+          <div class="label-row">
+            <label for="ollamaUrlInput">Ollama Base URL</label>
+            <span class="micro-status">Local</span>
+          </div>
+          <input type="text" id="ollamaUrlInput" value="http://localhost:11434" placeholder="http://localhost:11434" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="modelSelect">Model</label>
+            <label class="mini-check">
+              <input type="checkbox" id="freeOnlyToggle" />
+              <span>Free only</span>
+            </label>
+          </div>
+          <div class="model-row">
+            <input type="text" id="modelSearch" class="search-input" placeholder="Filter models..." />
+            <input type="text" id="manualModelInput" class="override-input" placeholder="Manual ID (optional)" />
+          </div>
+          <select id="modelSelect">
+            <option value="">Enter API key to load models...</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Card 3: Voice & Speed Toggles -->
+      <section class="card toggles-card">
+        <label class="toggle-row">
+          <span id="ttsLabel" class="toggle-text">Speak short English / Hinglish replies</span>
+          <span class="switch">
+            <input type="checkbox" id="ttsToggle" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="thin-divider"></div>
+
+        <label class="toggle-row">
+          <span class="toggle-text">Include active tab screenshot</span>
+          <span class="switch">
+            <input type="checkbox" id="useVisionToggle" />
+            <span class="slider"></span>
+          </span>
+        </label>
+        <div class="thin-divider"></div>
+        <label class="toggle-row">
+          <span class="toggle-text">Retry with other saved providers</span>
+          <span class="switch"><input type="checkbox" id="crossProvider" /><span class="slider"></span></span>
+        </label>
+      </section>
+      <p class="privacy">Chrome may process speech online. Commands, tab details and page context go to the selected provider and any enabled backups. Keys stay in local extension storage.</p>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="footer">
+      <button id="saveBtn" class="btn btn-secondary">Save</button>
+      <button id="startVoiceBtn" class="btn btn-primary" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        <span id="startLabel">Start live voice</span>
+      </button>
+    </footer>
+
+    <div id="toast" class="toast hidden">Saved</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

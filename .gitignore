@@ -1,0 +1,14 @@
+# Local configuration and secrets
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+.claude/
+
+# Local previews; the landing page generates the animation itself.
+/skydive-preview.png
+/skydive-cinematic-preview.png
+/skydive-74-preview.png
+Thumbs.db
+.DS_Store
