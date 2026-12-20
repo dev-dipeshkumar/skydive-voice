@@ -1,370 +1,142 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0911">
-<meta name="description" content="Use your browser at the speed of thought. Skydive Voice turns spoken and typed Chrome commands into browser actions you can interrupt.">
-<title>Skydive Voice — Use your browser at the speed of thought</title>
-<link rel="icon" href="skydive-extension/icons/icon32.png">
-<style>
-:root{color-scheme:dark;--bg:#0b0911;--panel:#111019;--white:#f8f5ff;--lilac:#c9b7ff;--dim:#aaa2bb;--lime:#ddff93;--edge:#f1e4ff24;--ease:cubic-bezier(.22,1,.36,1);--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
-*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.55 "Segoe UI",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}svg{vertical-align:middle}p,h1,h2,h3{margin:0}::selection{color:#130d21;background:var(--lilac)}:focus-visible{outline:2px solid currentColor;outline-offset:5px}.frame{width:min(1192px,calc(100% - 88px));margin-inline:auto}.small{font:600 10.5px/1.45 var(--mono);letter-spacing:.14em;text-transform:uppercase}.skip{position:fixed;left:16px;top:16px;z-index:10;transform:translateY(-180%);background:var(--lime);color:#10150a;padding:12px}.skip:focus{transform:none}
-.quick-strip svg,.address svg,.feature-icon svg{height:1em}
-.symbol{width:28px;height:28px}.header{position:relative;z-index:4}.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--edge)}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:720;font-size:22px;letter-spacing:-.045em;white-space:nowrap}.brand sup{color:var(--lilac);font:600 9px var(--mono);letter-spacing:.075em;align-self:center;margin:2px 0 0 2px}.top-links{display:flex;gap:32px;align-items:center;font-size:14px;color:#c7c0d3}.top-links a:hover{color:#fff}.button{width:fit-content;min-height:49px;border:1px solid transparent;border-radius:8px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-weight:700;transition:background .25s,transform .35s var(--ease),border-color .25s}.button:hover{transform:translateY(-2px)}.button svg{width:17px;height:17px;flex:none}.button.primary{background:var(--lime);color:#161b0d;border-color:#e9ffbf;box-shadow:0 6px 30px #ddff9320}.button.primary:hover{background:#efffc9}.button.secondary{background:#ffffff07;border-color:#e6d3ff38;color:var(--white)}.button.secondary:hover{background:#dcc5ff17;border-color:#dcc5ff79}.nav>.button{min-height:39px;font-size:12px;gap:10px;padding-inline:12px}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 79% 48%,#211239 0%,#120d20 34%,transparent 66%)}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#bf99ff13 1px,transparent 1px),linear-gradient(#bf99ff13 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 78% 52%,#000 4%,transparent 62%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:618px;align-items:center}.hero-copy{position:relative;z-index:2;padding:58px 0 48px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--lilac);margin-bottom:20px}.eyebrow::before{content:"";width:20px;height:1px;background:currentColor}.hero h1{font-weight:720;font-size:clamp(66px,7.85vw,117px);letter-spacing:-.088em;line-height:.92;margin-left:-.055em;white-space:nowrap}.hero h1 span{display:block}.hero h1 span:last-child{color:var(--lilac);font-size:.78em;letter-spacing:-.084em;line-height:1.08;margin-top:.06em}.hero-copy p{max-width:420px;margin:26px 0;color:#c7bed5;font-size:17px;line-height:1.6}.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:11px}.hero-note{color:#a49ab8;margin-top:17px;font-size:11.5px;display:flex;align-items:center;gap:9px}.hero-note::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
-.scene{position:relative;margin-left:-95px;margin-right:-55px;height:min(580px,51vw);min-height:440px;isolation:isolate}.scene::before{content:"";position:absolute;inset:2% 0;z-index:-1;background:radial-gradient(ellipse at 54% 50%,#a078f251,transparent 57%);filter:blur(37px)}#orb{width:100%;height:100%;display:block;touch-action:pan-y}.scene-label{position:absolute;left:13%;bottom:3.6%;right:5%;color:#a999c3;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-size:9px}.scene-label span:last-child{color:#cfbbff}.float-card{position:absolute;display:flex;gap:10px;align-items:center;padding:10px 13px;border:1px solid #d5b8ff49;background:#151020e3;backdrop-filter:blur(10px);border-radius:10px;box-shadow:0 10px 38px #06030b77;pointer-events:none;animation:hover-card 7s ease-in-out infinite}.float-card .tag{color:#c1b1dc;font-size:9px;display:block}.float-card strong{display:block;font-size:12px;color:#f8f0ff;line-height:1.35;font-weight:650}.float-card.top{right:7%;top:15%}.float-card.bottom{left:12%;bottom:18%;animation-delay:-3s}.float-icon{width:32px;height:32px;border-radius:7px;display:grid;place-items:center;background:#c8b0ff17;color:var(--lilac)}.float-icon svg{width:16px;height:16px}.float-card.bottom .float-icon{color:var(--lime);background:#ddff9314}@keyframes hover-card{50%{transform:translateY(-9px)}}.corner{position:absolute;width:16px;height:16px;border:1px solid #caaefb61;pointer-events:none}.corner.c1{top:7%;left:13%;border-right:0;border-bottom:0}.corner.c2{right:5%;bottom:9%;border-top:0;border-left:0}.quick-strip{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-block:1px solid var(--edge);align-items:center;min-height:76px}.quick-strip span{display:flex;align-items:center;gap:11px;white-space:nowrap;justify-content:center;color:#d7cee8;font-size:13px}.quick-strip span:first-child{justify-content:start;color:var(--lilac);font-size:10px}.quick-strip span svg{width:18px;color:var(--lilac)}.quick-strip span+span{border-left:1px solid var(--edge)}
-.demo-section{padding:106px 0 112px}.section-head{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:34px}.section-head p{color:var(--dim);max-width:320px}.section-title{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.075em;font-weight:700}.section-title em{font-style:normal;color:var(--lilac)}.console{display:grid;grid-template-columns:minmax(0,1fr) 325px;border:1px solid #d6bbff32;border-radius:16px;overflow:hidden;background:#12101b;box-shadow:0 22px 86px #07050dcc}.browser{min-width:0;border-right:1px solid #d6bbff25}.browser-bar{min-height:49px;border-bottom:1px solid var(--edge);background:#171420;display:flex;align-items:center;gap:14px;padding:0 16px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#776590}.dots i:first-child{background:#c4a7ff}.address{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#0d0b14;border-radius:6px;padding:6px 10px;color:#c5b7d7;font:11px/1.4 var(--mono);overflow:hidden}.address span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.address svg{flex:none;width:12px;color:#baaae0}.simulation{color:#cab7f1;font-size:9px;white-space:nowrap}.viewport{background:radial-gradient(ellipse at 50% 63%,#2b184e 0%,#151022 54%,#100c1a);min-height:368px;position:relative;overflow:hidden;display:grid;place-items:center;padding:34px;isolation:isolate}.viewport::before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(circle,#dbc6ff7d 1px,transparent 1.25px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#000 0%,transparent 72%)}.view-content{width:min(100%,440px);text-align:center}.view-content.enter{animation:enter .43s var(--ease) both}@keyframes enter{from{opacity:.2;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}.view-content h3{font-size:clamp(24px,4vw,38px);line-height:1.1;letter-spacing:-.065em;margin:11px 0 8px}.view-content p{color:#c0b0d3;font-size:13px}.view-mark{display:grid;place-items:center;margin:auto;width:58px;height:58px;color:var(--lilac);border-radius:16px;background:#c1a4ff20;border:1px solid #d6bbff43;box-shadow:0 0 50px #a673fd52}.view-mark svg{width:27px;height:27px}.mini-page{text-align:left;background:#181222;border:1px solid #d7bcff3b;border-radius:13px;padding:16px;box-shadow:0 20px 40px #0907126b}.mini-page .small{color:var(--lilac);font-size:9px}.mini-page .result{display:flex;align-items:center;gap:12px;padding-block:10px;border-top:1px solid var(--edge);font-size:13px}.result .thumb{width:49px;height:32px;border-radius:6px;background:linear-gradient(140deg,#ab79e2,#38235d);display:grid;place-items:center;color:#fff;flex:none}.result:nth-last-child(2) .thumb{background:linear-gradient(140deg,#3b846d,#202a51)}.result:last-child .thumb{background:linear-gradient(140deg,#b07858,#38224c)}.result b{display:block;font-weight:650}.result small{color:#b8a8c8}.demo-aside{padding:23px;display:flex;flex-direction:column;gap:15px}.demo-aside .aside-label{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b9a8d3}.lamp{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:var(--lime);white-space:nowrap}.lamp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}.lamp[data-state="working"]{color:#dbc2ff}.lamp[data-state="stopped"]{color:#ffc8ac}.presets{display:grid;gap:7px}.preset{border:1px solid #d6bbff29;color:var(--white);background:#1a1525;display:flex;justify-content:space-between;text-align:left;padding:9px 10px;border-radius:7px;font-size:13px;gap:8px}.preset:hover{background:#2d2040;border-color:#caaaee8c}.preset[aria-pressed="true"]{border-color:#ccafff8f;background:#261b38}.preset span:last-child{color:#b9a5d1}.transcript{min-height:78px;flex:1;padding:10px 12px;background:#0c0a12;border:1px solid var(--edge);border-radius:8px;color:#ddd2ee;font-size:13px;overflow-wrap:anywhere}.transcript b{display:block;color:#b5a0d2;font-size:9px;margin-bottom:4px}.command{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.command input{min-width:0;padding:8px 10px;border:1px solid #d6bbff45;background:#100c17;color:var(--white);border-radius:7px;font-size:12px}.command input::placeholder{color:#a796b8}.command button{width:35px;border:1px solid #e3ffac;background:var(--lime);color:#172009;border-radius:7px;font-weight:800}.stop{background:transparent;border:1px solid #d8bfff4a;color:#f4eaff;border-radius:7px;font-size:12px;min-height:33px}.stop:hover:enabled{background:#612a414d;border-color:#f1acc3}.stop:disabled{opacity:.55;cursor:default}.sim-note{margin-top:12px;color:var(--dim);font-size:12px}
-.features{background:#e9e0fb;color:#1b1027;padding:88px 0 85px;color-scheme:light}.features .eyebrow{color:#604680}.features .section-head p{color:#59456d}.features .section-title em{color:#6949a1}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #a18abf;border-radius:14px;overflow:hidden;background:#f2eafe}.feature{display:flex;flex-direction:column;min-height:264px;padding:23px;gap:12px}.feature+.feature{border-left:1px solid #b6a2d1}.card-top{display:flex;justify-content:space-between;align-items:start;color:#654b82}.feature-icon{width:54px;height:54px;display:grid;place-items:center;color:#543082;background:#e1d1f7;border-radius:12px}.feature-icon svg{width:25px;height:25px}.feature h3{margin-top:auto;letter-spacing:-.045em;font-size:25px;line-height:1.14}.feature p{color:#544360;font-size:14px;max-width:31ch}.install{padding:86px 0 79px;position:relative;isolation:isolate;overflow:hidden}.install::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 4%,#281845,transparent 62%);z-index:-1}.install-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}.install h2{max-width:10ch}.install .intro{max-width:39ch;color:var(--dim);margin:22px 0}.install .intro a{color:var(--lilac);text-decoration:underline;text-underline-offset:3px}.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}.steps li{display:grid;grid-template-columns:35px 1fr;gap:10px;border-bottom:1px solid var(--edge);padding:16px 0}.steps li>span{padding-top:5px;color:var(--lilac)}.steps h3{font-size:16px;font-weight:670}.steps p{color:#b5aac8;font-size:13px;margin-top:4px}.steps code{font:11.5px var(--mono);color:#eedcff;background:#c4a3ff1a;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}.guide{border-top:1px solid var(--edge);padding-top:22px;margin-top:32px}.guide summary{cursor:pointer;color:#dcc8ff;font-size:14px;font-weight:600;width:fit-content}.guide p{color:#bcb0cc;max-width:65ch;margin-top:9px;font-size:14px}.foot{border-top:1px solid var(--edge);padding:24px 0 33px;color:var(--dim)}.foot .frame{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot .brand{font-size:17px;color:var(--white)}.foot .symbol{width:22px;height:22px}.foot p,.foot>a{font-size:12px}.foot .to-top{font-size:12px;color:var(--lilac)}
-@media(max-width:1050px){.frame{width:calc(100% - 58px)}.hero-grid{min-height:554px}.hero h1{font-size:clamp(62px,8.1vw,97px)}.scene{margin-inline:-70px -34px}.float-card.top{right:5%}.console{grid-template-columns:minmax(0,1fr) 290px}.demo-aside{padding:17px}.feature{padding:18px}}
-@media(max-width:800px){.frame{width:calc(100% - 36px)}.nav{height:68px}.top-links{gap:15px}.top-links a:nth-child(2){display:none}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(63px,11.5vw,96px)}.hero-copy{padding:54px 0 3px}.scene{margin:-6px -16px 0;min-height:0;height:clamp(330px,71vw,480px)}.scene-label{bottom:3%;left:7%;right:5%}.corner.c1{left:7%}.float-card.top{right:6%;top:12%}.float-card.bottom{left:5%;bottom:17%}.quick-strip{grid-template-columns:repeat(3,1fr);min-height:61px}.quick-strip span:first-child{display:none}.quick-strip span:nth-child(2){border-left:0}.demo-section{padding:72px 0}.section-head{align-items:start;flex-direction:column;gap:13px;margin-bottom:25px}.console{grid-template-columns:1fr}.browser{border:0;border-bottom:1px solid var(--edge)}.viewport{min-height:325px;padding:24px}.demo-aside{padding:20px}.features{padding:64px 0}.feature{min-height:230px}.install-grid{grid-template-columns:1fr;gap:26px}.install{padding:65px 0}.install h2{max-width:15ch}}
-@media(max-width:520px){.nav .brand{font-size:20px}.nav .symbol{width:25px;height:25px}.nav .top-links{display:none}.hero h1{font-size:clamp(54px,13.2vw,69px);line-height:.96}.hero-copy p{font-size:15px;margin:19px 0 20px}.hero-note{font-size:11px}.scene{height:330px;margin-inline:-18px}.float-card{padding:7px 8px;gap:6px}.float-icon{width:24px;height:24px}.float-card strong{font-size:10.5px}.float-card.top{right:5%;top:13%}.float-card.bottom{bottom:16%}.scene-label{font-size:8px}.quick-strip span{font-size:10px;gap:6px}.quick-strip span svg{width:14px}.button{font-size:13px;padding-inline:12px;gap:8px;min-height:46px}.cards{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid #b6a2d1}.feature{min-height:190px;gap:10px}.feature-icon{width:45px;height:45px}.browser-bar{padding:0 10px;gap:8px}.simulation{font-size:8px}.viewport{padding:16px;min-height:290px}}
-@media(max-width:345px){.hero h1{font-size:48px}.hero .buttons{gap:7px}.quick-strip span{white-space:normal}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Scroll film: native scrolling, sticky camera, one shared 3D scene. */
-:root{--nav-height:86px}
-section[id],#setup-steps{scroll-margin-top:calc(var(--nav-height) + 20px)}
-.film-rail,.cut[hidden]{display:none}
-.static-story{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin-block:24px}
-.static-story>div{padding:21px;background:var(--panel)}.static-story h2{font-size:20px;letter-spacing:-.04em;margin:4px 0}.static-story p{font-size:14px;color:var(--dim)}.static-story .small{color:var(--lilac)}
-.cinema .header{position:sticky;top:0;background:#0b0911f2;backdrop-filter:blur(14px)}
-.cinema .hero{overflow:clip;isolation:auto;background:#0b0911;--scrub:clamp(660px,107svh,1070px);--stage:min(780px,calc(100svh - var(--nav-height)));--film-accent:#ccb9ff;min-height:calc(var(--stage) + var(--scrub))}
-.cinema .hero::before{display:none}.cinema .static-story{display:none}
-.cinema-stage{position:relative}
-.cinema .cinema-stage{position:sticky;top:var(--nav-height);height:var(--stage);display:flex;flex-direction:column;isolation:isolate;overflow:clip}
-.cinema .cinema-stage::before,.cinema .cinema-stage::after{content:"";z-index:-1;position:absolute;inset:0;pointer-events:none}
-.cinema .cinema-stage::before{background:radial-gradient(ellipse at 76% 48%,var(--wash,#23153d),#100d17 52%,#0b0911 78%);transition:background-color .35s}
-.cinema .cinema-stage::after{background-image:linear-gradient(90deg,#d5b7ff16 1px,transparent 1px),linear-gradient(#d5b7ff16 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 77% 51%,#000 5%,transparent 70%);transform:translate3d(0,var(--grid-y,0px),0)}
-.cinema .hero-grid{flex:1;min-height:0;min-block-size:0;position:relative}
-.cinema .shot-copy{display:grid;align-items:center;z-index:2;position:relative;min-width:0;transform:translate3d(0,var(--copy-y,0px),0)}
-.cinema .cut,.cinema .cut[hidden]{display:block;grid-area:1/1;visibility:hidden;pointer-events:none;padding:28px 0}
-.cinema .cut.is-current{visibility:visible;pointer-events:auto;opacity:var(--copy-alpha,1)}
-.cinema .cut .eyebrow,.cinema .cut h1 span:last-child,.cinema .cut h2 span:last-child{color:var(--film-accent)}
-.cinema .cut-title{font-weight:720;font-size:clamp(57px,7.1vw,104px);letter-spacing:-.083em;line-height:.96;margin-left:-.055em;white-space:nowrap}
-.cinema .cut-title span{display:block}.cinema .cut-title span+span{font-size:.76em;line-height:1.08;margin-top:.08em}
-.cinema .scene{height:min(590px,calc(var(--stage) - 62px));min-height:0;min-width:0}
-.cinema .scene::before{opacity:.45;filter:blur(50px);background:radial-gradient(ellipse at 54% 50%,var(--film-accent),transparent 51%);mask-image:radial-gradient(ellipse,#000,transparent 62%)}
-.cinema .float-card{animation:none;transform:translate3d(0,var(--float-y,0px),0);border-color:color-mix(in srgb,var(--film-accent) 36%,transparent)}
-.cinema .float-card.bottom{transform:translate3d(0,calc(var(--float-y,0px) * -.55),0)}
-.cinema .float-icon,.cinema .scene-label span:last-child{color:var(--film-accent)}
-.cinema #orb{filter:hue-rotate(var(--hue,0deg))}
-.cinema .film-rail{display:flex;min-height:61px;align-items:center;gap:24px;position:relative;border-top:1px solid var(--edge);color:#c3b5d4}
-.film-progress{position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--film-accent);transform:scaleX(var(--playhead,0));transform-origin:left}
-.film-label{white-space:nowrap;color:var(--film-accent)}.film-controls{display:flex;gap:3px;align-items:center}.film-controls button{background:none;border:1px solid transparent;border-radius:6px;color:#b2a5c4;padding:6px 10px;white-space:nowrap}.film-controls button:hover,.film-controls button[aria-current="step"]{color:var(--white);border-color:var(--edge);background:#f1e4ff12}.film-controls button span{color:var(--film-accent);margin-right:4px}.skip-film{margin-left:auto;white-space:nowrap}.skip-film:hover{color:var(--white)}
-.follow-chapter{border-top:1px solid var(--edge);position:relative}.cinema .follow-chapter::before{content:"";height:2px;position:absolute;top:0;left:0;right:0;transform-origin:left;transform:scaleX(0);transition:transform .85s var(--ease);background:linear-gradient(90deg,var(--lilac),#d1ffb3,transparent 80%)}.cinema .follow-chapter.in-frame::before{transform:none}.features.follow-chapter::before{background:linear-gradient(90deg,#7750bc,#e9e0fb 85%)}
-@media(max-width:800px){:root{--nav-height:68px}.cinema .hero{--scrub:clamp(630px,93svh,850px);--stage:min(735px,calc(100svh - var(--nav-height)))}.cinema .hero-grid{grid-template-rows:auto minmax(0,1fr);align-items:start}.cinema .cut,.cinema .cut[hidden]{padding:25px 0 2px}.cinema .hero-copy .eyebrow{margin-bottom:12px}.cinema .hero h1,.cinema .cut-title{font-size:clamp(49px,10.8vw,80px)}.cinema .hero-copy p{margin:14px 0 15px;font-size:14px;max-width:48ch}.cinema .hero-note{margin-top:10px}.cinema .scene{height:100%;min-height:0;margin-top:0;max-height:365px}.cinema .film-rail{min-height:51px;gap:10px}.film-label{display:none}.film-controls button{font-size:9px;padding:6px}.skip-film{font-size:9px}.scene-label{bottom:3%}}
-@media(max-width:520px){.static-story{grid-template-columns:1fr}.cinema .float-card.top{top:8%}.cinema .float-card.bottom{bottom:15%}}
-@media(max-width:350px){.film-controls button{padding-inline:4px;letter-spacing:.05em}.skip-film{letter-spacing:.04em}}
-/* A three-line product headline sized separately from the film’s chapter titles. */
-.hero h1,.cinema .hero h1{font-size:clamp(48px,5.36vw,80px);line-height:.99;letter-spacing:-.076em}
-.hero h1 span:last-child{font-size:1.12em;line-height:1;letter-spacing:-.082em;margin-top:.026em}
-.quick-strip .small{letter-spacing:.11em}
-.speed-notes{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:10px;background:#14111c}.speed-notes>div{padding:17px 20px}.speed-notes>div+div{border-left:1px solid var(--edge)}.speed-notes h3{font-size:15px;margin-bottom:4px}.speed-notes p{color:var(--dim);font-size:13px;max-width:54ch}
-.foot .independent{max-width:42ch}
-@media(max-width:800px){.hero h1,.cinema .hero h1{font-size:clamp(36px,8.1vw,62px)}}
-@media(max-width:520px){.hero h1,.cinema .hero h1{font-size:clamp(31px,10vw,50px)}.speed-notes{grid-template-columns:1fr}.speed-notes>div+div{border-left:0;border-top:1px solid var(--edge)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3e9">
+  <meta name="description" content="Use your browser at the speed of thought. Skydive Voice is an independent Chrome extension for spoken and typed browser commands you can interrupt.">
+  <meta property="og:title" content="Skydive Voice — Use your browser at the speed of thought">
+  <meta property="og:description" content="Say or type a browser task. Watch it happen. Change course whenever you like.">
+  <title>Skydive Voice — Use your browser at the speed of thought</title>
+  <link rel="icon" href="skydive-extension/icons/icon32.png">
+  <link rel="stylesheet" href="landing.css">
+  <script defer src="landing.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
- <symbol id="logo" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="15" ry="6.8" transform="rotate(-37 16 16)" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="5.1" fill="currentColor"/><circle cx="25" cy="7.8" r="2.1" fill="#ddff93"/></symbol>
- <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></symbol>
- <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
- <symbol id="stop-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M10 9v6m4-6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
- <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15l-7-4.5L5 21V6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7v6m-3-3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
- <symbol id="play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z" fill="currentColor"/></symbol>
- <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="tab" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 8h18" stroke="currentColor" stroke-width="1.5"/></symbol>
+<a class="skip" href="#content">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="14" ry="7" transform="rotate(-38 16 16)" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="16" r="4.5" fill="currentColor"/><circle cx="25" cy="8" r="2" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15 15l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="stop-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 5h12v15l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 </svg>
-<header class="header"><nav class="nav frame" aria-label="Main navigation">
- <a href="#top" class="brand"><svg class="symbol" aria-hidden="true"><use href="#logo"/></svg>Skydive Voice</a>
- <div class="top-links"><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#install">Setup</a></div>
- <a class="button secondary" data-release-download href="https://github.com/dev-dipeshkumar/skydive-voice/releases/download/v7.4.0/skydive-voice-v7.4.0.zip">Download ZIP <svg aria-hidden="true"><use href="#download"/></svg></a>
-</nav></header>
-<main id="main">
-<section class="hero" id="film" aria-label="Introducing Skydive Voice">
- <div class="cinema-stage" id="cinemaStage">
- <div class="frame hero-grid">
-  <div class="shot-copy">
-  <div class="hero-copy cut is-current" data-shot="0">
-   <div class="eyebrow small">Independent Chrome extension</div>
-   <h1 id="hero-heading"><span>Use your browser</span><span>at the speed of</span><span>thought.</span></h1>
-   <p>Say or type what you want to do. Watch Skydive open tabs, search, or work through a page. If you change your mind, <strong>cut in while it works.</strong></p>
-   <div class="buttons"><a href="#demo" class="button primary">Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="button secondary" data-release-download href="https://github.com/dev-dipeshkumar/skydive-voice/releases/download/v7.4.0/skydive-voice-v7.4.0.zip">Download for Chrome <svg aria-hidden="true"><use href="#download"/></svg></a></div>
-   <div class="hero-note">Try the demo without mic access or an account</div>
-  </div>
-  <div class="hero-copy cut" data-shot="1" hidden inert>
-   <div class="eyebrow small">Scene 02 / Interrupt</div>
-   <h2 class="cut-title"><span>Change course.</span><span>Mid-command.</span></h2>
-   <p>Say <strong>“Wait, open YouTube.”</strong> Skydive stops the old task, waits for your finished correction, and keeps the mic on.</p>
-  </div>
-  <div class="hero-copy cut" data-shot="2" hidden inert>
-   <div class="eyebrow small">Scene 03 / Teach</div>
-   <h2 class="cut-title"><span>Show it once.</span><span>Save the lesson.</span></h2>
-   <p>If a task gets stuck, teach Skydive the next step. It can reuse that approved hint for the same task on the same site.</p>
-   <a href="#demo" class="button primary">Try it yourself <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </div>
-  </div>
-  <div class="scene" aria-hidden="true">
-   <canvas id="orb"></canvas><i class="corner c1"></i><i class="corner c2"></i>
-   <div class="float-card top"><div class="float-icon"><svg><use id="filmIcon" href="#mic"/></svg></div><div><span id="filmTag" class="tag small">You said</span><strong id="filmLine">Open YouTube.</strong></div></div>
-   <div class="float-card bottom"><div class="float-icon"><svg><use href="#wave"/></svg></div><div><span class="tag small">Voice session</span><strong id="filmState">Ready for a correction</strong></div></div>
-   <div class="scene-label small"><span id="filmCredit">Fig. 01 / The voice core</span><span>Skydive 7.4.0</span></div>
-  </div>
- </div>
- <div class="film-rail frame" aria-label="Opening scenes">
-  <span class="film-progress" aria-hidden="true"></span>
-  <span class="film-label small" aria-hidden="true">Scroll to play ↓</span>
-  <div class="film-controls"><button class="small" data-jump="0" type="button" aria-current="step"><span>01</span> Speak</button><button class="small" data-jump="1" type="button"><span>02</span> Interrupt</button><button class="small" data-jump="2" type="button"><span>03</span> Teach</button></div>
-  <a href="#demo" class="skip-film small">Skip to demo ↓</a>
- </div>
- </div>
-</section>
-<div class="static-story frame" aria-label="More ways to use Skydive">
- <div><span class="small">02 / Interrupt</span><h2>Change course mid-command.</h2><p>Say “stop” to cancel the task without turning off the mic.</p></div>
- <div><span class="small">03 / Teach</span><h2>Show it once. Save the lesson.</h2><p>Give Skydive a hint it can reuse for the same task on the same site.</p></div>
-</div>
-<div class="frame quick-strip" aria-label="Highlights"><span class="small">Built for everyday browsing</span><span><svg aria-hidden="true"><use href="#wave"/></svg>Voice + text</span><span><svg aria-hidden="true"><use href="#stop-icon"/></svg>Interrupt a task</span><span><svg aria-hidden="true"><use href="#bookmark"/></svg>Save a lesson</span></div>
-<section class="demo-section frame follow-chapter" id="demo" aria-labelledby="demo-heading">
- <div class="section-head"><div><div class="eyebrow small">01 / Try it</div><h2 class="section-title" id="demo-heading">Take the controls.</h2></div><p>Choose a command, then hit <strong>Stop task</strong> while it runs. The demo stays ready for whatever you type next.</p></div>
- <div class="console">
-  <div class="browser">
-   <div class="browser-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="address"><svg aria-hidden="true"><use href="#tab"/></svg><span id="address">New Tab</span></div><span class="simulation small">Simulation</span></div>
-   <div class="viewport" id="viewport"><div class="view-content"><div class="view-mark"><svg aria-hidden="true"><use href="#logo"/></svg></div><h3>Ready when you are.</h3><p>Try a command to see how Skydive responds.</p></div></div>
-  </div>
-  <div class="demo-aside">
-   <div class="aside-label small">Command deck <span class="lamp small" id="demoState">Ready</span></div>
-   <div class="presets" aria-label="Example commands">
-    <button type="button" class="preset" aria-pressed="false" data-demo="youtube"><span>Open YouTube</span><span aria-hidden="true">↗</span></button>
-    <button type="button" class="preset" aria-pressed="false" data-demo="search"><span>Search YouTube for jazz piano</span><span aria-hidden="true">↗</span></button>
-    <button type="button" class="preset" aria-pressed="false" data-demo="tab"><span>Open a new tab</span><span aria-hidden="true">↗</span></button>
-   </div>
-   <div class="transcript" role="status" aria-live="polite"><b class="small" id="speaker">Skydive</b><span id="reply">Pick a command, or type one below.</span></div>
-   <form class="command" id="demoForm"><input id="demoInput" type="text" aria-label="Type a demo command" placeholder="Type a command…" maxlength="100" required autocomplete="off"><button type="submit" aria-label="Run demo command">↵</button></form>
-   <button type="button" class="stop" id="stop" disabled>■ &nbsp; Stop task</button>
-  </div>
- </div>
- <p class="sim-note">A simulation with an intentional pause so you can try interrupting. It doesn’t measure extension speed or make any model calls.</p>
- <div class="speed-notes" aria-label="What affects speed">
-  <div><h3>Common commands run directly</h3><p>Open a site, switch tabs, or start a Google or YouTube search without waiting for an AI model.</p></div>
-  <div><h3>Page tasks use your chosen model</h3><p>Skydive checks the page as it works. The response time depends on your model provider, connection, and how quickly the page updates.</p></div>
- </div>
-</section>
-<section class="features follow-chapter" id="features" aria-labelledby="features-heading">
- <div class="frame">
-  <div class="section-head"><div><div class="eyebrow small">02 / In the extension</div><h2 class="section-title" id="features-heading">You stay in <em>control.</em></h2></div><p>Talk when it’s convenient. Type when it isn’t. Stop a task without turning off the mic.</p></div>
-  <div class="cards">
-   <article class="feature"><div class="card-top"><div class="feature-icon"><svg aria-hidden="true"><use href="#wave"/></svg></div><span class="small">01</span></div><h3>Pick up on another tab.</h3><p>Start a voice session from the toolbar, switch tabs, or type directly into the popup with the microphone off.</p></article>
-   <article class="feature"><div class="card-top"><div class="feature-icon"><svg aria-hidden="true"><use href="#stop-icon"/></svg></div><span class="small">02</span></div><h3>Cut in mid-task.</h3><p>Say “stop,” use the toolbar controls, or press Alt+Shift+X when the shortcut is assigned. Stopping doesn’t undo finished actions.</p></article>
-   <article class="feature"><div class="card-top"><div class="feature-icon"><svg aria-hidden="true"><use href="#bookmark"/></svg></div><span class="small">03</span></div><h3>Teach it your route.</h3><p>When a task gets stuck, review and save a short hint. Skydive can reuse it the next time you ask for that task on the same site.</p></article>
-  </div>
- </div>
-</section>
-<section class="install follow-chapter" id="install" aria-labelledby="install-heading">
- <div class="frame">
-  <div class="install-grid">
-   <div><div class="eyebrow small">03 / Early access</div><h2 class="section-title" id="install-heading">Take it for a <em>spin.</em></h2><p class="intro">Download the extension ZIP and load it unpacked in Chrome. This is an early-access build, not a Chrome Web Store install.</p><a class="button primary" data-release-download href="https://github.com/dev-dipeshkumar/skydive-voice/releases/download/v7.4.0/skydive-voice-v7.4.0.zip">Download v7.4.0 <svg aria-hidden="true"><use href="#download"/></svg></a><p class="hero-note">ZIP archive · Chrome 120+</p></div>
-   <ol class="steps" id="setup-steps">
-    <li><span class="small">01</span><div><h3>Download and extract the ZIP</h3><p>Unzip <code>skydive-voice-v7.4.0.zip</code>. Keep the extracted <code>skydive-extension</code> folder somewhere you won’t move it.</p></div></li>
-    <li><span class="small">02</span><div><h3>Load the unpacked extension</h3><p>Go to <code>chrome://extensions</code>, turn on Developer mode, and choose <strong>Load unpacked</strong>. Select the extracted <code>skydive-extension</code> folder.</p></div></li>
-    <li><span class="small">03</span><div><h3>Start with voice or text</h3><p>Open Skydive from the toolbar. Set a model provider for AI tasks, or try “open a new tab” in the popup. Allow the mic only if you want voice.</p></div></li>
-   </ol>
-  </div>
-  <details class="guide"><summary>What happens to my voice and page data?</summary><p>This landing-page demo doesn’t ask for your microphone or send commands to a provider. In the extension, Chrome may process speech online. For AI tasks, the selected provider receives your command and relevant page context. Screenshots and cross-provider retries are optional.</p></details>
- </div>
-</section>
+<header class="masthead">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a href="#top" class="wordmark"><span class="brand-icon"><svg aria-hidden="true"><use href="#mark"/></svg></span> Skydive <span class="voice">Voice</span></a>
+    <div class="nav-links"><a href="#story">How it works</a><a href="#demo">Try it</a><a href="#install">Setup</a></div>
+    <a class="button button-quiet nav-download" data-release-download href="https://github.com/dev-dipeshkumar/skydive-voice/releases/download/v7.4.0/skydive-voice-v7.4.0.zip">Download <svg aria-hidden="true"><use href="#download"/></svg></a>
+  </nav>
+</header>
+<main id="content">
+  <section class="story" id="story" aria-label="How Skydive Voice works">
+    <div class="sticky">
+      <div class="wrap film">
+        <div class="film-grid">
+          <div class="narration">
+            <div class="scene-copy is-active" data-scene-copy="0">
+              <p class="kicker"><i></i> A voice &amp; text assistant for Chrome</p>
+              <h1>Use your browser <span>at the speed</span> <em>of thought.</em></h1>
+              <p class="lede">Say what you want to do. Skydive opens tabs, finds what you’re looking for, and works through pages. You can change course while it works.</p>
+              <div class="hero-actions"><a class="button button-ink" href="#demo">Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="setup-link" href="#install">Setup guide <span aria-hidden="true">↗</span></a></div>
+              <p class="micro note">The demo doesn’t use your microphone.</p>
+            </div>
+            <div class="scene-copy" data-scene-copy="1" hidden inert>
+              <p class="kicker"><i></i> 02 / Interrupt</p>
+              <h2>Change your <em>mind.</em></h2>
+              <p class="lede">Say <strong>“Wait, open YouTube.”</strong> Skydive stops the current task and listens for the rest of your correction. No need to turn the mic back on.</p>
+              <a class="button button-ink" href="#demo">Try stopping a task <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <div class="scene-copy" data-scene-copy="2" hidden inert>
+              <p class="kicker"><i></i> 03 / Teach</p>
+              <h2>Show it <em>once.</em></h2>
+              <p class="lede">If Skydive gets stuck, show it the next step. Review and save the hint so it can use it for the same task on the same site next time.</p>
+              <a class="button button-ink" href="#install">Get Skydive Voice <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="theatre" aria-hidden="true">
+            <div class="theatre-grid"></div>
+            <svg class="contours" viewBox="0 0 750 600" preserveAspectRatio="xMidYMid slice" fill="none"><g stroke="currentColor" stroke-width="1"><ellipse cx="550" cy="525" rx="470" ry="252"/><ellipse cx="550" cy="525" rx="430" ry="225"/><ellipse cx="550" cy="525" rx="390" ry="198"/><ellipse cx="550" cy="525" rx="350" ry="171"/><ellipse cx="550" cy="525" rx="310" ry="144"/><ellipse cx="550" cy="525" rx="270" ry="117"/><ellipse cx="550" cy="525" rx="230" ry="90"/><ellipse cx="550" cy="525" rx="190" ry="63"/><path d="M80 525h670M550 267v333" stroke-dasharray="2 7"/></g></svg>
+            <div class="theatre-slate mono"><span><i></i> PRODUCT SIMULATION</span><span id="scene-code">01 / 03</span></div>
+            <div class="rig">
+              <div class="window">
+                <div class="chrome-line"><div class="lights"><b></b><b></b><b></b></div><div class="window-tab" id="window-tab">Search results</div><span class="window-plus">+</span></div>
+                <div class="address-bar"><span class="chrome-arrows">‹ &nbsp; ›</span><div class="location"><svg><use href="#search"/></svg><span id="window-address">youtube.com/results</span></div><div class="chrome-brand"><svg><use href="#mark"/></svg></div></div>
+                <div class="window-body">
+                  <div class="screen-meta mono"><i></i> Voice session</div>
+                  <div class="screen is-active" data-screen="0">
+                    <div class="screen-label mono">SEARCH / YOUTUBE</div><h3>Jazz piano</h3>
+                    <div class="screen-row"><i class="thumb thumb-a"><svg><use href="#wave"/></svg></i><div><b>Late Night Jazz Piano</b><small>Playlist · Demo result</small></div></div>
+                    <div class="screen-row"><i class="thumb thumb-b"><svg><use href="#wave"/></svg></i><div><b>Sunday Jazz Standards</b><small>Mix · Demo result</small></div></div>
+                    <div class="screen-row"><i class="thumb thumb-c"><svg><use href="#wave"/></svg></i><div><b>Easy Jazz Piano</b><small>Lesson · Demo result</small></div></div>
+                  </div>
+                  <div class="screen" data-screen="1" hidden>
+                    <div class="screen-label mono">TASK / INTERRUPTED</div><h3>You’re back in control.</h3>
+                    <div class="screen-row"><i class="thumb thumb-pause"><svg><use href="#stop-icon"/></svg></i><div><b>Previous task stopped</b><small>No further actions from that task</small></div></div>
+                    <div class="screen-row"><i class="thumb thumb-b"><svg><use href="#wave"/></svg></i><div><b>Microphone still on</b><small>Ready for your next instruction</small></div></div>
+                  </div>
+                  <div class="screen" data-screen="2" hidden>
+                    <div class="screen-label mono">LESSONS / REPORTS</div><h3>Monthly reports</h3>
+                    <div class="screen-row"><i class="thumb thumb-b"><svg><use href="#bookmark"/></svg></i><div><b>Saved after your review</b><small>Only for this task and site</small></div></div>
+                    <div class="lesson-line">“Open Reports, then choose Monthly.”</div>
+                  </div>
+                </div>
+              </div>
+              <div class="voice-card"><div class="signal"><svg><use id="film-glyph" href="#wave"/></svg></div><div><span class="mono" id="voice-label">YOU SAID</span><strong id="voice-copy">Search YouTube for jazz piano.</strong></div><span class="voice-led"></span></div>
+            </div>
+            <div class="theatre-foot mono"><span id="scene-caption">01 — WORDS INTO ACTIONS</span><span>SKYDIVE / VOICE</span></div>
+          </div>
+        </div>
+        <div class="scene-rail" aria-label="Film scenes">
+          <div class="rail-line" aria-hidden="true"></div>
+          <div class="scene-buttons"><button type="button" data-chapter="0" aria-current="step"><span>01</span> Speak</button><button type="button" data-chapter="1"><span>02</span> Interrupt</button><button type="button" data-chapter="2"><span>03</span> Teach</button></div>
+          <p class="rail-prompt mono" aria-hidden="true">Scroll to play <span>↓</span></p>
+          <a href="#demo" class="skip-story">Skip to demo <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <noscript><p class="wrap no-script">You can download Skydive below. Enable JavaScript to play the cinematic story and try the simulation.</p></noscript>
+
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="section-head"><div><p class="kicker"><i></i> The interactive demo</p><h2 id="demo-title">Try taking over.</h2></div><p>Start a command, then stop it or choose another mid-task. This simulation never uses your mic, calls a model, or changes your tabs.</p></div>
+      <div class="demo-grid">
+        <div class="sim-browser">
+          <div class="sim-bar"><div class="lights" aria-hidden="true"><b></b><b></b><b></b></div><span id="sim-address">New Tab</span><span class="mono">Simulation</span></div>
+          <div class="sim-view" id="sim-view"><div class="sim-content"><div class="sim-icon"><svg aria-hidden="true"><use href="#mark"/></svg></div><p class="mono">Browser preview</p><h3>Ready when you are.</h3><p>Choose a command to see what Skydive would do.</p></div></div>
+        </div>
+        <div class="demo-control">
+          <div class="deck-title"><span class="mono">Command deck</span><span class="badge mono" id="demo-state" data-status="ready">Ready</span></div>
+          <div class="presets"><button type="button" data-demo="youtube">Open YouTube <span aria-hidden="true">↗</span></button><button type="button" data-demo="search">Search YouTube for jazz piano <span aria-hidden="true">↗</span></button><button type="button" data-demo="tab">Open a new tab <span aria-hidden="true">↗</span></button></div>
+          <div class="demo-reply" role="status"><span class="mono" id="demo-speaker">Skydive</span><p id="demo-reply">Try an example or type a command below.</p></div>
+          <form id="demo-form" class="demo-form"><label class="sr-only" for="demo-input">Type a demo command</label><input id="demo-input" placeholder="Type a command…" maxlength="100" required autocomplete="off"><button type="submit" title="Run command" aria-label="Run command"><svg aria-hidden="true"><use href="#arrow"/></svg></button></form>
+          <button id="demo-stop" class="stop" disabled type="button"><svg aria-hidden="true"><use href="#stop-icon"/></svg> Stop task</button>
+        </div>
+      </div>
+      <p class="demo-note">The simulated tasks pause briefly so you have time to interrupt. This isn’t a speed benchmark.</p>
+    </div>
+  </section>
+
+  <section class="tools wrap" aria-labelledby="tools-title">
+    <div><p class="kicker"><i></i> A closer look</p><h2 id="tools-title">Quick for the basics.<br>Flexible for the rest.</h2></div>
+    <dl class="feature-list">
+      <div><dt><svg aria-hidden="true"><use href="#arrow"/></svg> No model needed for shortcuts</dt><dd>Open a site, switch tabs, or start a Google or YouTube search with a direct browser command.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#wave"/></svg> Your provider for longer tasks</dt><dd>Choose a model provider in the popup for tasks that need page context. Timing depends on the model, your connection, and the page.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#stop-icon"/></svg> A stop button that leaves the mic on</dt><dd>Say “Stop,” click Stop task, or use <kbd>Alt+Shift+X</kbd> if assigned. Use Pause microphone to turn off listening and hide the dot. Stopping doesn’t undo completed actions.</dd></div>
+    </dl>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap install-box">
+      <div><p class="kicker"><i></i> Chrome 120+ · Early access</p><h2 id="install-title">Take it for a spin.</h2><p class="install-intro">Download the extension directly from GitHub. This is an unpacked build, not a Chrome Web Store install.</p><a class="button button-bright" data-release-download href="https://github.com/dev-dipeshkumar/skydive-voice/releases/download/v7.4.0/skydive-voice-v7.4.0.zip">Download v7.4.0 <svg aria-hidden="true"><use href="#download"/></svg></a></div>
+      <ol class="steps"><li><span class="mono">01</span><div><h3>Extract the ZIP</h3><p>Keep the extracted <code>skydive-extension</code> folder somewhere it can stay.</p></div></li><li><span class="mono">02</span><div><h3>Load it in Chrome</h3><p>Go to <code>chrome://extensions</code>, enable Developer mode, and choose <strong>Load unpacked</strong>. Select the extracted folder.</p></div></li><li><span class="mono">03</span><div><h3>Open Skydive from the toolbar</h3><p>Type “open a new tab” to try it. Allow the mic only if you want voice, and set a provider for AI tasks.</p></div></li></ol>
+    </div>
+  </section>
+  <section class="faq wrap" aria-labelledby="faq-title"><h2 id="faq-title">Good to know.</h2><div><details><summary>What happens to my voice and page data?</summary><p>Chrome may process speech online. For AI tasks, Skydive sends commands and relevant page context to the selected provider. Screenshots and cross-provider retries are optional.</p></details><details><summary>Where can Skydive work?</summary><p>Skydive can handle supported commands in Chrome. Chrome restricts page controls on some internal and error pages. Skydive Voice isn’t a desktop assistant or an OpenAI product.</p></details></div></section>
 </main>
-<footer class="foot"><div class="frame"><a href="#top" class="brand"><svg class="symbol" aria-hidden="true"><use href="#logo"/></svg>Skydive Voice</a><p class="independent">Independent Chrome extension · Version 7.4.0<br>Not affiliated with OpenAI or ChatGPT.</p><a href="#top" class="to-top">Back to top ↑</a></div></footer>
-<script>
-const flight = { p:0, zoom:1, tilt:0, roll:0 };
-(() => {
-  const film = document.getElementById('film');
-  const stage = document.getElementById('cinemaStage');
-  const root = document.documentElement;
-  const canPlay = matchMedia('(min-height: 690px) and (prefers-reduced-motion: no-preference)');
-  const shots = Array.from(film.querySelectorAll('[data-shot]'));
-  const buttons = Array.from(film.querySelectorAll('[data-jump]'));
-  const byId = id => document.getElementById(id);
-  const acts = [
-    ['You said','Open YouTube.','Ready for a correction','Fig. 01 / The voice core','#mic',[204,185,255],[35,21,61],0],
-    ['You said','Wait. Stop that.','Task stopped · Mic on','Fig. 02 / Course correction','#stop-icon',[255,187,167],[57,23,38],77],
-    ['Lesson saved','Open Reports, then Monthly.','Ready for the next task','Fig. 03 / A route remembered','#bookmark',[217,255,154],[29,48,29],198]
-  ];
-  let active=-1, queued=0, start=0, length=1;
-  const clamp = n => Math.max(0,Math.min(1,n));
-  const smooth = n => { const t=clamp(n);return t*t*(3-2*t); };
-  const mix = (a,b,t) => a+(b-a)*t;
-  const mixRGB = (a,b,t) => `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],t))).join(',')})`;
-  function select(index) {
-    if(active===index)return;
-    active=index;
-    shots.forEach((shot,i)=>{
-      // Don't strand a keyboard user in an invisible link if they scroll.
-      if(i!==index && shot.contains(document.activeElement)) buttons[index].focus({preventScroll:true});
-      shot.classList.toggle('is-current',i===index);
-      shot.hidden=i!==index;
-      shot.inert=i!==index;
-    });
-    buttons.forEach((btn,i)=>i===index?btn.setAttribute('aria-current','step'):btn.removeAttribute('aria-current'));
-    const [tag,line,state,credit,icon]=acts[index];
-    byId('filmTag').textContent=tag;byId('filmLine').textContent=line;byId('filmState').textContent=state;
-    byId('filmCredit').textContent=credit;byId('filmIcon').setAttribute('href',icon);
-  }
-  function render() {
-    queued=0;
-    const p=canPlay.matches?clamp((scrollY-start)/length):0;
-    flight.p=p;
-    const push=smooth((p-.07)/.28), release=smooth((p-.48)/.32);
-    flight.zoom=1+.12*push-.14*release;
-    flight.roll=.47*push-.78*release;
-    flight.tilt=.25*push+.15*release;
-    const index=p<.32?0:p<.65?1:2;
-    const color=p<.51?0:1, fade=color===0?smooth((p-.20)/.23):smooth((p-.53)/.25);
-    film.style.setProperty('--film-accent',mixRGB(acts[color][5],acts[color+1][5],fade));
-    film.style.setProperty('--wash',mixRGB(acts[color][6],acts[color+1][6],fade));
-    film.style.setProperty('--hue',`${mix(acts[color][7],acts[color+1][7],fade)}deg`);
-    const cut=p<.49?.32:.65;
-    const distance=p-cut;
-    const edge=smooth(Math.abs(distance)/.075);
-    film.style.setProperty('--copy-alpha',.14+.86*edge);
-    film.style.setProperty('--copy-y',`${(1-edge)*(distance<0?-29:29)}px`);
-    film.style.setProperty('--float-y',`${Math.sin(p*Math.PI*2)*14}px`);
-    film.style.setProperty('--grid-y',`${-80*p}px`);
-    film.style.setProperty('--playhead',p);
-    select(index);
-  }
-  function queue(){if(!queued)queued=requestAnimationFrame(render);}
-  function measure(){
-    root.classList.toggle('cinema',canPlay.matches);
-    start=film.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);
-    length=Math.max(1,film.offsetHeight-stage.offsetHeight);
-    render();
-  }
-  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
-    scrollTo({top:start+length*[0,.49,.82][index],behavior:'smooth'});
-  }));
-  window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',measure);
-  canPlay.addEventListener('change',measure);measure();
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('in-frame');observer.unobserve(entry.target);}
-    }),{threshold:.10});
-    document.querySelectorAll('.follow-chapter').forEach(el=>observer.observe(el));
-  }
-})();
-(() => {
-  // Rotate a procedural 3D particle sphere and elliptical orbits, project onto canvas.
-  const canvas = document.getElementById('orb');
-  const ctx = canvas.getContext('2d');
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!ctx) return;
-  let width = 0, height = 0, ratio = 1, x = 0, y = 0, tx = 0, ty = 0, onscreen = true, raf = 0;
-  let seed = 9137;
-  const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-  const tau = Math.PI * 2;
-  const stars = Array.from({length:125}, () => [random(), random(), random(), random()]);
-  const particles = Array.from({length:1150}, (_, i) => {
-    const z = 1 - 2 * (i+.5) / 1150, a = i * 2.399963229728653, r = Math.sqrt(1-z*z);
-    return [Math.cos(a)*r, z, Math.sin(a)*r, random()];
-  });
-  const tracks = Array.from({length:10},(_, i) => ({ r:1.43+i*.067, phase:random()*tau, bright:i===0||i===4||i===8 }));
-  const orbitParticles = Array.from({length:265},() => [random()*tau,1.42+random()*.67, (random()-.5)*.065, random()]);
-  function size() {
-    const box = canvas.getBoundingClientRect(); width = box.width; height = box.height;
-    ratio = Math.min(devicePixelRatio || 1,1.75);
-    canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
-    draw(480);
-  }
-  function draw(ms) {
-    if (!width || !height) return;
-    const t = ms/1000, unit = Math.min(width*.218,height*.274)*flight.zoom, cx = width*(.54-.045*flight.p), cy = height*.492;
-    x += (tx-x)*.07; y += (ty-y)*.07;
-    ctx.setTransform(ratio,0,0,ratio,0,0); ctx.clearRect(0,0,width,height);
-    const pitch=-.73+y*.16+flight.tilt, roll=-.37+x*.14+flight.roll;
-    const sx=Math.sin(pitch),cxr=Math.cos(pitch),sz=Math.sin(roll),cz=Math.cos(roll);
-    const project = (X,Y,Z) => { const v=Y*cxr-Z*sx,d=Y*sx+Z*cxr,k=4.8/(4.8-d); return [cx+(X*cz-v*sz)*unit*k,cy+(X*sz+v*cz)*unit*k,d,k]; };
-    function halo(radius, stops, ox=0, oy=0){const h=ctx.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,radius); for(const [p,c] of stops)h.addColorStop(p,c);ctx.fillStyle=h;ctx.fillRect(cx+ox-radius,cy+oy-radius,2*radius,2*radius);}
-    halo(unit*2.45,[[0,'#a060ff48'],[.5,'#613bf625'],[1,'#28186b00']]);
-    for(const [a,b,c,d] of stars){const fade=.25+.22*Math.sin(t*.65+d*tau);ctx.fillStyle=`rgba(216,191,255,${(fade+.05)*c})`;ctx.fillRect(a*width,b*height,.6+d*1.3,.6+d*1.3);}
-    function rings(front) {
-      for(const [i,o] of tracks.entries()) {
-        ctx.beginPath(); let prev=false;
-        for(let j=0;j<=160;j++){
-          const a=j/160*tau, [px,py,d]=project(o.r*Math.cos(a),Math.sin(a*2+o.phase)*.016,o.r*Math.sin(a));
-          const draw=front ? d>=0 : d<0;
-          if(draw&&prev)ctx.lineTo(px,py);else if(draw)ctx.moveTo(px,py); prev=draw;
-        }
-        ctx.lineWidth=o.bright ? 1 : .62;
-        ctx.strokeStyle=front?(o.bright?'#d8bcffb8':'#8a59c97c'):(o.bright?'#b385f068':'#8d68bd40');ctx.stroke();
-      }
-      for(const [a,r,v,d] of orbitParticles){const angle=a+t*(.14+.15*d),[px,py,z,k]=project(Math.cos(angle)*r,v,Math.sin(angle)*r);if(front!==(z>=0))continue; ctx.fillStyle=`rgba(${d>.94?'218,255,153':'221,183,255'},${(.22+.65*d)*(front?1:.6)})`;const s=(.65+d*1.6)*k;ctx.fillRect(px,py,s,s);}
-    }
-    rings(false);
-    const glow=ctx.createRadialGradient(cx-unit*.36,cy-unit*.45,unit*.09,cx,cy,unit*1.03);
-    glow.addColorStop(0,'#e0c0ff');glow.addColorStop(.18,'#a462f1');glow.addColorStop(.40,'#6340ad');glow.addColorStop(.68,'#321f63');glow.addColorStop(.91,'#1e1139');glow.addColorStop(1,'#5f4085');
-    ctx.beginPath();ctx.arc(cx,cy,unit*1.006,0,tau);ctx.fillStyle=glow;ctx.fill();
-    ctx.save();ctx.clip();
-    halo(unit*1.1,[[0,'#f2deffad'],[.22,'#cb9df64e'],[.72,'#7c55cb00'],[1,'#7c55cb00']],-unit*.48,-unit*.5);
-    const spin=t*.19+flight.p*Math.PI*2.2, co=Math.cos(spin), si=Math.sin(spin);
-    for(let row=0;row<33;row++) {
-      ctx.beginPath(); let prev=false;
-      const lat=-1.52+3.04*row/32;
-      for(let j=0;j<=125;j++){
-        const a=j/125*tau, ys=Math.sin(lat)+.095*Math.cos(a*3+lat*8+t*.75)*Math.cos(lat), r=Math.sqrt(Math.max(0,1-ys*ys)), [px,py,z]=project(Math.cos(a+spin)*r,ys,Math.sin(a+spin)*r);
-        if(z>=0){if(prev)ctx.lineTo(px,py);else ctx.moveTo(px,py);}prev=z>=0;
-      }
-      ctx.lineWidth=row%6===0?.95:.54;ctx.strokeStyle=row%6===0?'#efd8ff85':'#d5baff46';ctx.stroke();
-    }
-    for(const [X,Y,Z,d] of particles){const [px,py,z,k]=project(X*co-Z*si,Y,X*si+Z*co);if(z<0)continue;const s=(.62+d*1.48)*k;ctx.fillStyle=`rgba(${d>.982?'225,255,152':'236,205,255'},${.26+.54*d})`;ctx.fillRect(px,py,s,s);}
-    ctx.restore();
-    ctx.strokeStyle='#e4c6ff7b';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(cx,cy,unit*1.006,0,tau);ctx.stroke();
-    rings(true);
-    for(let i=0;i<3;i++){const a=(i*2.27+t*.29+.1),r=1.57+i*.23,[px,py]=project(r*Math.cos(a),0,r*Math.sin(a));const g=ctx.createRadialGradient(px,py,0,px,py,13);g.addColorStop(0,i===1?'#e8ffa8':'#f9e5ff');g.addColorStop(.22,i===1?'#d6fd8eb0':'#dca6ffac');g.addColorStop(1,'#bb90ff00');ctx.fillStyle=g;ctx.fillRect(px-13,py-13,26,26);}
-  }
-  function animate(t){raf=0;if(!onscreen||media.matches||document.hidden)return;draw(t);raf=requestAnimationFrame(animate);}
-  function update(){cancelAnimationFrame(raf);raf=0;if(onscreen&&!media.matches&&!document.hidden)raf=requestAnimationFrame(animate);else draw(480);}
-  canvas.addEventListener('pointermove', e=>{if(e.pointerType==='touch'||media.matches)return;const rect=canvas.getBoundingClientRect();tx=(e.clientX-rect.left)/rect.width*2-1;ty=(e.clientY-rect.top)/rect.height*2-1;});
-  canvas.addEventListener('pointerleave',()=>{tx=ty=0;});
-  if('ResizeObserver' in window)new ResizeObserver(size).observe(canvas);else window.addEventListener('resize',size);
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;update();}).observe(canvas);
-  media.addEventListener('change',update);document.addEventListener('visibilitychange',update);size();update();
-})();
-(() => {
- const $ = id => document.getElementById(id), presets = Array.from(document.querySelectorAll('[data-demo]'));
- let timer=0,busy=false;
- const catalog={ youtube:['Open YouTube','youtube.com','YouTube is open.','youtube'], search:['Search YouTube for jazz piano','youtube.com/results','Here are the jazz piano results.','search'], tab:['Open a new tab','New Tab','New tab opened.','tab'] };
- function status(state,text){$('demoState').textContent=text;$('demoState').dataset.state=state;}
- function reply(who,text){$('speaker').textContent=who;$('reply').textContent=text;}
- function render(title,detail,icon='logo'){
-   $('viewport').innerHTML=`<div class="view-content enter"><div class="view-mark"><svg aria-hidden="true"><use href="#${icon}"/></svg></div><h3></h3><p></p></div>`;
-   $('viewport').querySelector('h3').textContent=title;$('viewport').querySelector('p').textContent=detail;
- }
- function results(search){
-   const entries=search?['Late Night Jazz Piano','Easy Jazz Piano for Beginners','Sunday Jazz Standards']:['Jazz in a Rainy City','A Studio Tour in Five Minutes','Music to Work To'];
-   $('viewport').innerHTML=`<div class="view-content mini-page enter"><div class="small">Demo results / YouTube</div><h3>${search?'Jazz piano':'YouTube'}</h3>${entries.map((title,i)=>`<div class="result"><span class="thumb" aria-hidden="true">▶</span><div><b>${title}</b><small>${['Playlist','Lesson','Mix'][i]} · Demo item</small></div></div>`).join('')}</div>`;
- }
- function clear(){clearTimeout(timer);busy=false;$('stop').disabled=true;presets.forEach(btn=>btn.setAttribute('aria-pressed','false'));}
- function stop(){if(!busy)return;clear();status('stopped','Stopped');reply('Skydive','Task stopped. The demo is ready for your next command.');$('address').textContent='New Tab';render('Stopped. Still ready.','Choose another command to start again.','stop-icon');}
- function run(key){
-   clear();busy=true;$('stop').disabled=false;
-   presets.find(btn=>btn.dataset.demo===key)?.setAttribute('aria-pressed','true');
-   const [request,address,message,view]=catalog[key];status('working','Working');reply('Your command',request);$('address').textContent='Working…';render(request,'Simulating the task. You can still stop it.','wave');
-   timer=setTimeout(()=>{clear();status('ready','Ready');reply('Skydive',message);$('address').textContent=address;if(view==='tab')render('New Tab','Ready for the next command.','tab');else results(view==='search');}, key==='tab'?1450:2150);
- }
- presets.forEach(btn=>btn.addEventListener('click',()=>run(btn.dataset.demo)));
- $('stop').addEventListener('click',stop);
- $('demoForm').addEventListener('submit',e=>{
-   e.preventDefault();const value=$('demoInput').value.trim().toLowerCase().replace(/[.!?]+$/,'');
-   if(!value)return;$('demoInput').value='';
-   if(/^(stop|cancel|stop task)$/.test(value))return stop();
-   const key=Object.keys(catalog).find(key=>catalog[key][0].toLowerCase()===value) || (value==='new tab'?'tab':value==='youtube'?'youtube':null);
-   if(key)return run(key);
-   reply('Skydive','This demo only runs the three example commands. Try “open a new tab”.');
- });
- document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.code==='KeyX'&&busy){e.preventDefault();stop();}});
-})();
-</script>
+<footer class="footer"><div class="wrap foot-inner"><a class="wordmark" href="#top"><span class="brand-icon"><svg aria-hidden="true"><use href="#mark"/></svg></span> Skydive Voice</a><span>Independent Chrome extension</span><a href="https://github.com/dev-dipeshkumar/skydive-voice">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
